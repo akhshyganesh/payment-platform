@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CWM Payment SDK - React Example</title>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script src="../dist/index.js"></script>
+  
+  <script type="text/babel">
+    const { useState, useEffect, useRef } = React;
+
+    function PaymentWidget() {
+      const [amount, setAmount] = useState(99.99);
+      const [theme, setTheme] = useState('light');
+      const containerRef = useRef(null);
+      const sdkRef = useRef(null);
+
+      useEffect(() => {
+        // Initialize SDK
+        sdkRef.current = new CWMPaymentSDK({
+          apiKey: 'pk_your_api_key_here',
+          apiUrl: 'http://localhost:3000/api/v1',
+          debug: true,
+        });
+
+        // Mount payment widget
+        if (containerRef.current) {
+          sdkRef.current.mount(containerRef.current, {
+            amount: amount,
+            currency: 'USD',
+            description: 'React Integration Example',
+            theme: theme,
+            onSuccess: (result) => {
+              console.log('Payment successful!', result);
+              alert(`Payment successful! Transaction ID: ${result.data.payment.transactionId}`);
+            },
+            onError: (error) => {
+              console.error('Payment failed:', error);
+              alert(`Payment failed: ${error.message}`);
+            },
+          });
+        }
+
+        // Cleanup on unmount
+        return () => {
+          if (sdkRef.current) {
+            sdkRef.current.unmount();
+          }
+        };
+      }, [amount, theme]);
+
+      return (
+        <div style={{ maxWidth: '800px', margin: '0 auto' }}>
+          <h1 style={{ color: 'white', textAlign: 'center' }}>
+            ⚛️ React Integration Example
+          </h1>
+          
+          <div style={{ 
+            background: 'white', 
+            padding: '20px', 
+            borderRadius: '12px', 
+            marginBottom: '20px' 
+          }}>
+            <h3>Settings</h3>
+            <div style={{ marginBottom: '15px' }}>
+              <label style={{ display: 'block', marginBottom: '5px' }}>
+                Amount: ${amount}
+              </label>
+              <input 
+                type="range" 
+                min="10" 
+                max="500" 
+                step="10"
+                value={amount}
+                onChange={(e) => setAmount(parseFloat(e.target.value))}
+                style={{ width: '100%' }}
+              />
+            </div>
+            
+            <div>
+              <label style={{ marginRight: '15px' }}>
+                <input 
+                  type="radio" 
+                  name="theme" 
+                  value="light"
+                  checked={theme === 'light'}
+                  onChange={(e) => setTheme(e.target.value)}
+                />
+                {' '}Light Mode
+              </label>
+              <label>
+                <input 
+                  type="radio" 
+                  name="theme" 
+                  value="dark"
+                  checked={theme === 'dark'}
+                  onChange={(e) => setTheme(e.target.value)}
+                />
+                {' '}Dark Mode
+              </label>
+            </div>
+          </div>
+          
+          <div ref={containerRef}></div>
+        </div>
+      );
+    }
+
+    ReactDOM.render(<PaymentWidget />, document.getElementById('root'));
+  </script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CWM Payment SDK - Simple Example</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 600px;
+      width: 100%;
+    }
+    h1 {
+      color: white;
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 32px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>💳 CWM Payment Gateway</h1>
+    <div id="payment-container"></div>
+  </div>
+
+  <!-- Include the SDK (in production, use the built version) -->
+  <script src="../dist/index.js"></script>
+  
+  <script>
+    // Initialize the SDK
+    const payment = new CWMPaymentSDK({
+      apiKey: 'pk_your_api_key_here', // Replace with your actual API key
+      apiUrl: 'http://localhost:3000/api/v1',
+      debug: true, // Enable debug mode to see console logs
+    });
+
+    // Mount the payment widget
+    payment.mount('#payment-container', {
+      amount: 99.99,
+      currency: 'USD',
+      description: 'Premium Subscription - Monthly',
+      customerEmail: 'customer@example.com',
+      theme: 'light', // or 'dark'
+      
+      onSuccess: (result) => {
+        console.log('Payment successful!', result);
+        alert(`Payment successful! Transaction ID: ${result.data.payment.transactionId}`);
+        
+        // Here you would typically:
+        // 1. Show a success message to the user
+        // 2. Redirect to a confirmation page
+        // 3. Update your backend about the successful payment
+      },
+      
+      onError: (error) => {
+        console.error('Payment failed:', error);
+        alert(`Payment failed: ${error.message}`);
+        
+        // Here you would typically:
+        // 1. Show an error message to the user
+        // 2. Log the error for debugging
+        // 3. Allow the user to retry
+      },
+    });
+  </script>
+</body>
+</html>
