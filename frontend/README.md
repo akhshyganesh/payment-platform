@@ -1,5 +1,8 @@
 # Payment Gateway Admin Dashboard - Frontend
 
+> **🎥 Part of a 2.5-hour Live Coding Session!**  
+> Watch the full build: [YouTube Live Stream](https://youtube.com/live/uq0BpkuJmzY)
+
 Production-ready React frontend for Payment Gateway Admin Dashboard built with Vite, TypeScript, and Tailwind CSS.
 
 ## Tech Stack
@@ -32,23 +35,75 @@ Production-ready React frontend for Payment Gateway Admin Dashboard built with V
 ```
 frontend/
 ├── src/
-│   ├── components/      # Reusable UI components
-│   │   └── ui/         # shadcn/ui components
-│   ├── contexts/       # React contexts
-│   ├── lib/            # Utilities and API client
-│   ├── pages/          # Page components
-│   ├── services/       # API service layers
-│   ├── types/          # TypeScript type definitions
-│   ├── App.tsx         # Main app component
-│   ├── main.tsx        # Entry point
-│   └── index.css       # Global styles
-├── public/
-├── index.html
+│   ├── components/          # Reusable React components
+│   │   ├── Layout.tsx       # Main layout wrapper with sidebar
+│   │   ├── ProtectedRoute.tsx  # Route guard for authentication
+│   │   └── ui/              # shadcn/ui component library
+│   │       ├── badge.tsx
+│   │       ├── button.tsx
+│   │       ├── card.tsx
+│   │       ├── data-table.tsx
+│   │       ├── dialog.tsx
+│   │       ├── input.tsx
+│   │       ├── select.tsx
+│   │       ├── table.tsx
+│   │       └── ... (other UI components)
+│   │
+│   ├── contexts/            # React Context providers
+│   │   └── AuthContext.tsx  # Authentication state management
+│   │
+│   ├── lib/                 # Utility libraries
+│   │   ├── api.ts           # Axios instance with interceptors
+│   │   └── utils.ts         # Helper functions (cn, formatters)
+│   │
+│   ├── pages/               # Page-level components (routes)
+│   │   ├── ApiKeysPage.tsx  # API key management (Retailer)
+│   │   ├── DashboardPage.tsx  # Analytics dashboard
+│   │   ├── LoginPage.tsx    # Login form
+│   │   ├── PaymentsPage.tsx  # Payment transactions list
+│   │   ├── RetailerRegistrationPage.tsx  # Retailer onboarding
+│   │   ├── RetailersPage.tsx  # Retailer management
+│   │   ├── TermsPage.tsx    # Terms & conditions
+│   │   └── UsersPage.tsx    # User management (Admin only)
+│   │
+│   ├── services/            # API service layer
+│   │   ├── analytics.service.ts  # Dashboard & analytics API
+│   │   ├── auth.service.ts       # Authentication API
+│   │   ├── payment.service.ts    # Payment operations API
+│   │   ├── retailer.service.ts   # Retailer management API
+│   │   ├── terms.service.ts      # Terms & conditions API
+│   │   └── user.service.ts       # User management API
+│   │
+│   ├── types/               # TypeScript type definitions
+│   │   └── index.ts         # All interfaces and types
+│   │
+│   ├── App.tsx              # Main app component with routing
+│   ├── main.tsx             # Application entry point
+│   ├── index.css            # Global styles & Tailwind imports
+│   └── vite-env.d.ts        # Vite type definitions
+│
+├── public/                  # Static assets
+├── index.html               # HTML template
 ├── package.json
-├── tailwind.config.js
-├── tsconfig.json
-└── vite.config.ts
+├── tailwind.config.js       # Tailwind CSS configuration
+├── tsconfig.json            # TypeScript configuration
+├── tsconfig.node.json       # TypeScript config for Vite
+├── vite.config.ts           # Vite build configuration
+├── postcss.config.js        # PostCSS configuration
+└── README.md
 ```
+
+### 📂 Folder Purpose Breakdown
+
+| Folder | Purpose |
+|--------|---------|
+| **components/** | Reusable UI components and layout wrappers |
+| **components/ui/** | shadcn/ui component library (buttons, forms, dialogs, etc.) |
+| **contexts/** | Global state management with React Context |
+| **lib/** | Axios client, utilities, and helper functions |
+| **pages/** | Route-level page components |
+| **services/** | API communication layer (all backend calls) |
+| **types/** | TypeScript interfaces for type safety |
 
 ## Getting Started
 
@@ -193,4 +248,9 @@ npm run preview
 
 ## License
 
-ISC
+MIT License - See the [LICENSE](../LICENSE) file in the root directory.
+
+---
+
+**🎬 This frontend was built live in ~60 minutes!**  
+Watch the recording: [YouTube Live Coding Session](https://youtube.com/live/uq0BpkuJmzY)

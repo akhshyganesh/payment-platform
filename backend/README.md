@@ -1,5 +1,8 @@
 # Payment Gateway Admin Dashboard - Backend
 
+> **🎥 Part of a 2.5-hour Live Coding Session!**  
+> Watch the full build: [YouTube Live Stream](https://youtube.com/live/uq0BpkuJmzY)
+
 Production-ready backend API for Payment Gateway Admin Dashboard built with Node.js, Express, and MongoDB.
 
 ## Tech Stack
@@ -31,21 +34,85 @@ Production-ready backend API for Payment Gateway Admin Dashboard built with Node
 ```
 backend/
 ├── src/
-│   ├── config/         # Configuration files
-│   ├── controllers/    # Request handlers
-│   ├── middlewares/    # Custom middleware
-│   ├── models/         # Mongoose models
-│   ├── routes/         # API routes
-│   ├── services/       # Business logic
-│   ├── utils/          # Utility functions
-│   ├── validations/    # Request validation schemas
-│   ├── scripts/        # Database seed scripts
-│   └── server.js       # Application entry point
-├── logs/               # Log files
-├── .env.example        # Environment variables example
+│   ├── config/              # Configuration files
+│   │   ├── database.js      # MongoDB connection setup
+│   │   └── jwt.js           # JWT configuration
+│   │
+│   ├── controllers/         # Request handlers (business logic entry points)
+│   │   ├── analytics.controller.js
+│   │   ├── auth.controller.js
+│   │   ├── payment.controller.js
+│   │   ├── retailer.controller.js
+│   │   ├── terms.controller.js
+│   │   └── user.controller.js
+│   │
+│   ├── middlewares/         # Custom Express middlewares
+│   │   ├── auth.js          # JWT authentication & role-based authorization
+│   │   └── errorHandler.js  # Centralized error handling
+│   │
+│   ├── models/              # Mongoose data models (schemas)
+│   │   ├── Payment.js       # Payment transactions model
+│   │   ├── Retailer.js      # Retailer/merchant model
+│   │   ├── Terms.js         # Terms & conditions model
+│   │   └── User.js          # User authentication model
+│   │
+│   ├── routes/              # API route definitions
+│   │   ├── analytics.routes.js
+│   │   ├── auth.routes.js
+│   │   ├── payment.routes.js
+│   │   ├── retailer.routes.js
+│   │   ├── sdk.routes.js    # Public SDK endpoints
+│   │   ├── terms.routes.js
+│   │   └── user.routes.js
+│   │
+│   ├── services/            # Business logic layer
+│   │   ├── analytics.service.js  # Dashboard statistics & trends
+│   │   ├── auth.service.js       # Authentication logic
+│   │   ├── payment.service.js    # Payment processing
+│   │   ├── retailer.service.js   # Retailer management
+│   │   ├── terms.service.js      # T&C management
+│   │   └── user.service.js       # User management
+│   │
+│   ├── utils/               # Utility functions
+│   │   ├── AppError.js      # Custom error class
+│   │   └── logger.js        # Winston logger configuration
+│   │
+│   ├── validations/         # Joi validation schemas
+│   │   ├── auth.validation.js
+│   │   ├── payment.validation.js
+│   │   ├── registration.validation.js
+│   │   ├── retailer.validation.js
+│   │   ├── terms.validation.js
+│   │   └── user.validation.js
+│   │
+│   ├── scripts/             # Database utilities
+│   │   └── seed.js          # Seed initial data (users, retailers, payments)
+│   │
+│   └── server.js            # Application entry point
+│
+├── logs/                    # Winston log files
+│   ├── error.log            # Error-level logs
+│   └── combined.log         # All logs
+│
+├── .env.example             # Environment variables template
 ├── package.json
 └── README.md
 ```
+
+### 📂 Folder Purpose Breakdown
+
+| Folder | Purpose |
+|--------|---------|
+| **config/** | Database connections and JWT settings |
+| **controllers/** | Handle HTTP requests, call services, return responses |
+| **middlewares/** | Authentication, authorization, and error handling |
+| **models/** | MongoDB schemas and data validation |
+| **routes/** | Define API endpoints and route handlers |
+| **services/** | Core business logic, isolated from HTTP layer |
+| **utils/** | Helper functions, error classes, logging |
+| **validations/** | Input validation rules using Joi |
+| **scripts/** | Database seeding and maintenance scripts |
+| **logs/** | Application logs (not committed to git) |
 
 ## Getting Started
 
@@ -202,4 +269,9 @@ Winston logger configured with:
 
 ## License
 
-ISC
+MIT License - See the [LICENSE](../LICENSE) file in the root directory.
+
+---
+
+**🎬 This backend was built live in ~90 minutes!**  
+Watch the recording: [YouTube Live Coding Session](https://youtube.com/live/uq0BpkuJmzY)

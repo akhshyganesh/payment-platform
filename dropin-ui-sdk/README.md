@@ -1,8 +1,43 @@
 # CWM Payment Gateway - Drop-in UI SDK
 
+> **🎥 Built LIVE in 30 minutes!**  
+> Watch the complete build: [YouTube Live Stream](https://youtube.com/live/uq0BpkuJmzY)
+
 A lightweight, easy-to-integrate payment SDK for retailers using the CWM Payment Gateway.
 
-## Installation
+## Project Structure
+
+```
+dropin-ui-sdk/
+├── src/
+│   ├── index.ts       # Main entry point
+│   ├── sdk.ts         # Core SDK class
+│   ├── api.ts         # API communication
+│   ├── ui.ts          # Payment form UI
+│   ├── styles.ts      # Inline CSS styles
+│   └── types.ts       # TypeScript interfaces
+│
+├── examples/          # Integration examples
+│   ├── simple.html    # Basic integration
+│   ├── dark-mode.html # Dark theme example
+│   └── react.html     # React integration
+│
+├── rollup.config.js   # Bundler configuration
+├── tsconfig.json      # TypeScript configuration
+├── package.json
+├── INTEGRATION_GUIDE.md  # Detailed integration docs
+└── README.md
+```
+
+### 📂 Key Files
+
+| File | Purpose |
+|------|---------|
+| **sdk.ts** | Main SDK class with mount/unmount methods |
+| **api.ts** | Backend API communication |
+| **ui.ts** | Payment form generation and event handling |
+| **styles.ts** | CSS-in-JS for form styling |
+| **types.ts** | TypeScript type definitions |
 
 ```bash
 npm install @cwm-payment-gateway/dropin-sdk
@@ -14,13 +49,16 @@ Or via CDN:
 <script src="https://unpkg.com/@cwm-payment-gateway/dropin-sdk@latest/dist/index.js"></script>
 ```
 
-## Quick Start
 
-### 1. Get Your API Key
+## Installation
+
+
+## Quick Start
 
 Login to your retailer dashboard and navigate to the API Keys section to get your unique API key.
 
-### 2. Initialize the SDK
+
+### 1. Get Your API Key
 
 ```javascript
 import { CWMPaymentSDK } from '@cwm-payment-gateway/dropin-sdk';
@@ -31,7 +69,8 @@ const payment = new CWMPaymentSDK({
 });
 ```
 
-### 3. Create a Payment Form
+
+### 2. Initialize the SDK
 
 ```javascript
 // Mount the payment widget to a container
@@ -48,7 +87,8 @@ payment.mount('#payment-container', {
 });
 ```
 
-## HTML Example
+
+### 3. Create a Payment Form
 
 ```html
 <!DOCTYPE html>
@@ -133,8 +173,16 @@ interface PaymentResult {
 
 ## Support
 
-For issues and support, please contact your payment gateway administrator.
+For issues and support:
+- 📖 Check the [INTEGRATION_GUIDE.md](INTEGRATION_GUIDE.md) for detailed examples
+- 📺 Watch the [YouTube Live Stream](https://youtube.com/live/uq0BpkuJmzY) to see it built
+- 💬 Contact your payment gateway administrator
 
 ## License
 
-MIT
+MIT - See the [LICENSE](../LICENSE) file in the root directory.
+
+---
+
+**🎬 Built live on stream in ~30 minutes!**  
+Watch how it was made: [YouTube Live Session](https://youtube.com/live/uq0BpkuJmzY)

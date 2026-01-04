@@ -1,6 +1,11 @@
 # Payment Gateway Admin Dashboard
 
+> **🎥 Built LIVE in 2 Hours 30 Minutes!**  
+> Watch the entire development process on YouTube: [Live Coding Session](https://youtube.com/live/uq0BpkuJmzY)
+
 A production-ready **MERN stack** application for managing a payment gateway admin dashboard with comprehensive features including user management, retailer onboarding, payment processing, and analytics.
+
+**This entire project was built from scratch in just 2.5 hours during a live YouTube stream!** Watch the recording to see how a full-stack payment gateway system can be developed efficiently using modern tools and best practices.
 
 ## 🚀 Features
 
@@ -44,42 +49,103 @@ A production-ready **MERN stack** application for managing a payment gateway adm
 - **Routing**: React Router v6
 - **Icons**: Lucide React
 
-## 📁 Project Structure
+## 📁 Monorepo Structure
+
+This is a **monolithic repository** containing multiple interconnected projects. Each folder serves a specific purpose in the payment gateway ecosystem.
+
+### 📂 Folder Overview
 
 ```
 cwm-payment-gateway/
-├── backend/
-│   ├── src/
-│   │   ├── config/         # Configuration files
-│   │   ├── controllers/    # Request handlers
-│   │   ├── middlewares/    # Custom middleware
-│   │   ├── models/         # Mongoose models
-│   │   ├── routes/         # API routes
-│   │   ├── services/       # Business logic
-│   │   ├── utils/          # Utility functions
-│   │   ├── validations/    # Request validators
-│   │   ├── scripts/        # Database scripts
-│   │   └── server.js       # Entry point
-│   ├── logs/               # Log files
-│   ├── package.json
-│   └── README.md
-│
-├── frontend/
-│   ├── src/
-│   │   ├── components/     # React components
-│   │   │   └── ui/        # shadcn/ui components
-│   │   ├── contexts/      # React contexts
-│   │   ├── lib/           # Utilities
-│   │   ├── pages/         # Page components
-│   │   ├── services/      # API services
-│   │   ├── types/         # TypeScript types
-│   │   ├── App.tsx        # Main component
-│   │   └── main.tsx       # Entry point
-│   ├── public/
-│   ├── package.json
-│   └── README.md
-│
-└── README.md (this file)
+├── backend/                    # Express.js REST API server
+├── frontend/                   # React admin dashboard
+├── dropin-ui-sdk/             # Payment widget SDK for retailers
+├── dummy-ecom-site/           # Demo e-commerce integration
+└── README.md                  # This file
+```
+
+### 🔍 Detailed Folder Breakdown
+
+#### 📦 **backend/** 
+The core API server built with Node.js, Express, and MongoDB. Handles authentication, payment processing, retailer management, and analytics.
+
+**Key Features:**
+- JWT-based authentication with refresh tokens
+- Role-based access control (Admin, Retailer, Maintainer)
+- RESTful API endpoints for all operations
+- MongoDB with Mongoose ODM
+- Request validation and error handling
+- Winston logging system
+
+📖 **[Read backend/README.md](backend/README.md) for detailed setup and API documentation**
+
+---
+
+#### 🎨 **frontend/**
+Modern React admin dashboard built with TypeScript, Vite, and Tailwind CSS. Provides a beautiful UI for managing the payment gateway.
+
+**Key Features:**
+- React 18 with TypeScript for type safety
+- shadcn/ui components for modern UI
+- TanStack Query for data management
+- Recharts for analytics visualization
+- Responsive design with Tailwind CSS
+- Protected routes with role-based access
+
+📖 **[Read frontend/README.md](frontend/README.md) for component structure and setup**
+
+---
+
+#### 💳 **dropin-ui-sdk/**
+A lightweight JavaScript SDK that retailers can integrate into their websites to accept payments. Built with TypeScript and bundled for both NPM and CDN usage.
+
+**Key Features:**
+- Easy drop-in payment widget
+- Customizable themes (light/dark mode)
+- TypeScript support with type definitions
+- Minimal dependencies
+- CDN and NPM distribution
+- Simple API for payment processing
+
+📖 **[Read dropin-ui-sdk/README.md](dropin-ui-sdk/README.md) and [INTEGRATION_GUIDE.md](dropin-ui-sdk/INTEGRATION_GUIDE.md) for integration examples**
+
+---
+
+#### 🛒 **dummy-ecom-site/**
+A demonstration e-commerce website showcasing how retailers can integrate the payment SDK into their existing applications.
+
+**Key Features:**
+- Sample product catalog
+- Shopping cart functionality
+- Integration example with the drop-in SDK
+- Real payment flow demonstration
+
+📖 **[Read dummy-ecom-site/README.md](dummy-ecom-site/README.md) for running the demo**
+
+---
+
+### 📋 Project Architecture
+
+```
+┌─────────────────┐
+│  Dummy E-com    │  (Demo retailer website)
+│     Site        │
+└────────┬────────┘
+         │ uses
+         ↓
+┌─────────────────┐
+│  Drop-in UI     │  (Payment widget SDK)
+│      SDK        │
+└────────┬────────┘
+         │ calls API
+         ↓
+┌─────────────────┐      ┌─────────────────┐
+│    Backend      │◄─────┤    Frontend     │
+│   (API Server)  │      │ (Admin Dashboard)│
+└────────┬────────┘      └─────────────────┘
+         │
+         ↓
+    [MongoDB]
 ```
 
 ## 🛠️ Installation & Setup
@@ -374,21 +440,42 @@ npm install
 
 ## 📄 License
 
-ISC
+MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 🎥 Learn by Watching
+
+Want to build this yourself? Watch the complete YouTube live stream where this entire project was coded in 2 hours 30 minutes:
+
+**🔗 [Watch on YouTube](https://youtube.com/live/uq0BpkuJmzY)**
+
+You'll learn:
+- ✅ Setting up a MERN stack from scratch
+- ✅ Building RESTful APIs with Express and MongoDB
+- ✅ Creating a modern React dashboard with TypeScript
+- ✅ Implementing JWT authentication and RBAC
+- ✅ Building a payment SDK for third-party integration
+- ✅ Real-time coding practices and problem-solving
+- ✅ Project structure and best practices
 
 ## 👥 Contributing
 
-This is a demonstration project. For production use:
-1. Add comprehensive testing
-2. Implement proper error tracking
+This is a demonstration project built during a live stream. For production use:
+1. Add comprehensive testing (Jest, Cypress)
+2. Implement proper error tracking (Sentry)
 3. Add API documentation (Swagger/OpenAPI)
 4. Set up CI/CD pipelines
 5. Add monitoring and alerting
+6. Implement rate limiting per user
+7. Add payment provider integration (Stripe, PayPal, etc.)
 
 ## 📧 Support
 
-For issues or questions, please refer to the individual README files in backend and frontend directories.
+For issues or questions:
+- 📺 Watch the YouTube live stream for context
+- 📖 Read the individual README files in each folder
+- 💬 Open an issue on GitHub
 
 ---
 
-**Built with ❤️ using the MERN stack**
+**Built with ❤️ during a live coding session**  
+**Time: 2 hours 30 minutes | Stack: MERN | Watch: [YouTube Live](https://youtube.com/live/uq0BpkuJmzY)**
